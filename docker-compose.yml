@@ -1,0 +1,45 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: soporte360_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: soporte360
+      MYSQL_USER: soporte360
+      MYSQL_PASSWORD: soporte360
+    ports:
+      - "3307:3306"
+    volumes:
+      - soporte360_mysql_data:/var/lib/mysql
+    networks:
+      - soporte360_network
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: soporte360_redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    networks:
+      - soporte360_network
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: soporte360_rabbitmq
+    restart: unless-stopped
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: soporte360
+      RABBITMQ_DEFAULT_PASS: soporte360
+    networks:
+      - soporte360_network
+
+volumes:
+  soporte360_mysql_data:
+
+networks:
+  soporte360_network:
+    driver: bridge

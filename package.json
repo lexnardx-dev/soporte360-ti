@@ -1,0 +1,34 @@
+{
+  "name": "soporte360-ti",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plataforma SaaS de soporte TI con microservicios, real-time, colas, pagos y dashboard administrativo.",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n WEB,API,TICKETS,REALTIME,WORKER,BILLING -c cyan,green,blue,magenta,yellow,red \"npm run dev -w apps/web\" \"npm run dev -w services/api-gateway\" \"npm run dev -w services/tickets-service\" \"npm run dev -w services/realtime-service\" \"npm run dev -w services/notifications-worker\" \"composer --working-dir=services/billing-service run dev\"",
+    "dev:web": "npm run dev -w apps/web",
+    "dev:api": "npm run dev -w services/api-gateway",
+    "dev:tickets": "npm run dev -w services/tickets-service",
+    "dev:realtime": "npm run dev -w services/realtime-service",
+    "dev:worker": "npm run dev -w services/notifications-worker",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.0"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0",
+    "php": ">=8.3"
+  }
+}
